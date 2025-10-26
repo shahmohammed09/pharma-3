@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediPharm College - Premier Pharmaceutical Education</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --secondary-purple: #7C3AED;
+            --accent-teal: #0D9488;
+            --accent-coral: #EC4899;
+            --light-bg: #F8FAFC;
+            --dark-text: #1E293B;
+            --light-text: #64748B;
+            --gradient-1: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+            --gradient-2: linear-gradient(135deg, #EC4899 0%, #F59E0B 100%);
+            --gradient-3: linear-gradient(135deg, #0D9488 0%, #10B981 100%);
+            --gradient-4: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);
+            --gradient-5: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            overflow-x: hidden;
+            background: var(--light-bg);
+            color: var(--dark-text);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Glassmorphism Navigation */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .glass-nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 10px 0;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav-logo:hover {
+            transform: scale(1.05);
+            color: var(--secondary-purple);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 10px 0;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .nav-item a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-2);
+            border-radius: 10px;
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .nav-item a:hover::after {
+            width: 100%;
+        }
+
+        .nav-item a:hover {
+            color: var(--primary-blue);
+        }
+
+        .cta-button {
+            background: var(--gradient-2);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            transition: all 0.4s;
+            box-shadow: 0 5px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.4);
+        }
+
+        /* Geometric Background */
+        .geometric-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -2;
+            background: var(--light-bg);
+            overflow: hidden;
+        }
+
+        .geometric-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(13, 148, 136, 0.05) 0%, transparent 50%);
+            animation: rotate 60s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: floatElement 20s infinite ease-in-out;
+        }
+
+        .element-1 {
+            width: 120px;
+            height: 120px;
+            background: var(--primary-blue);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .element-2 {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-coral);
+            border-radius: 50% 20% 20% 50% / 50% 40% 60% 50%;
+            top: 70%;
+            left: 85%;
+            animation-delay: 5s;
+        }
+
+        .element-3 {
+            width: 100px;
+            height: 100px;
+            background: var(--secondary-purple);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            top: 20%;
+            left: 80%;
+            animation-delay: 10s;
+        }
+
+        .element-4 {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-teal);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            top: 80%;
+            left: 15%;
+            animation-delay: 15s;
+        }
+
+        @keyframes floatElement {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            33% {
+                transform: translateY(-30px) rotate(120deg) scale(1.1);
+            }
+            66% {
+                transform: translateY(20px) rotate(240deg) scale(0.9);
+            }
+        }
+
+        /* Modern Hero Section */
+        .modern-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--light-text);
+            margin-bottom: 30px;
+            animation: slideInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            animation: slideInUp 1s ease 0.4s both;
+        }
+
+        .hero-image {
+            position: relative;
+            height: 500px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            animation: slideInRight 1s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            animation: slideInUp 1s ease 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--light-text);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Modern Statistics */
+        .modern-stats {
+            background: var(--gradient-4);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px 30px;
+            text-align: center;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        .stat-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            animation: bounce 3s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            display: block;
+            margin: 15px 0;
+        }
+
+        /* Features Section - Card Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            padding: 120px 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 25px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--gradient-1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-1);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2.5rem;
+            transition: all 0.4s;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .feature-card:nth-child(even) .feature-icon {
+            background: var(--gradient-2);
+        }
+
+        .feature-card:nth-child(3n) .feature-icon {
+            background: var(--gradient-3);
+        }
+
+        /* Modern Course Cards */
+        .modern-courses {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            margin-bottom: 40px;
+            transform-style: preserve-3d;
+        }
+
+        .course-card:hover {
+            transform: translateY(-15px) rotateY(5deg);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .course-header {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+
+        .course-card:hover .course-header img {
+            transform: scale(1.1);
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient-5);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(245, 158, 11, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+            }
+        }
+
+        .course-body {
+            padding: 35px;
+        }
+
+        .course-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark-text);
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: var(--light-text);
+            font-size: 1rem;
+        }
+
+        .course-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        .course-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        /* Testimonial Section */
+        .testimonial-section {
+            padding: 120px 0;
+            background: var(--gradient-3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px 40px;
+            margin: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 100px;
+            color: rgba(255,255,255,0.2);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .author-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover .author-image {
+            transform: scale(1.1);
+            border-color: rgba(255,255,255,0.6);
+        }
+
+        .author-info h5 {
+            margin: 0;
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+
+        .author-info p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        /* Virtual Tour Section */
+        .virtual-tour-section {
+            padding: 120px 0;
+            background: var(--light-bg);
+        }
+
+        .tour-container {
+            position: relative;
+            height: 550px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+            transform-style: preserve-3d;
+        }
+
+        .tour-view {
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1920') center/cover;
+            position: relative;
+            animation: panImage 50s linear infinite;
+        }
+
+        @keyframes panImage {
+            0% {
+                background-position: 0% center;
+            }
+            100% {
+                background-position: 100% center;
+            }
+        }
+
+        .tour-controls {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .tour-btn {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            font-size: 1.2rem;
+        }
+
+        .tour-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        /* Campus Map Section */
+        .campus-map-section {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .map-visual {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 20px;
+            height: 550px;
+        }
+
+        .map-area {
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--dark-text);
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .map-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .map-area:hover::before {
+            opacity: 0.1;
+        }
+
+        .map-area:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .map-area.main {
+            grid-column: span 2;
+            grid-row: span 2;
+            background: var(--gradient-1);
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        /* Footer */
+        .modern-footer {
+            background: var(--dark-text);
+            color: white;
+            padding: 100px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modern-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand h3 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 25px;
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            display: block;
+            padding: 10px 0;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-links a::before {
+            content: '';
+            position: absolute;
+            left: -100%;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-coral);
+            transition: left 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-coral);
+            transform: translateX(8px);
+        }
+
+        .footer-links a:hover::before {
+            left: 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--accent-coral);
+            transform: translateY(-5px) rotate(10deg);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            font-size: 1rem;
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 5px;
+            background: var(--gradient-2);
+            z-index: 1001;
+            transition: width 0.1s;
+        }
+
+        /* Particle Effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: floatParticle 20s infinite linear;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) translateX(0);
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 3.8rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3.2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .map-visual {
+                grid-template-columns: repeat(2, 1fr);
+                height: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    
+    <!-- Geometric Background -->
+    <div class="geometric-bg"></div>
+    
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="floating-element element-1"></div>
+        <div class="floating-element element-2"></div>
+        <div class="floating-element element-3"></div>
+        <div class="floating-element element-4"></div>
+    </div>
+
+    <!-- Particle Effect -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Glassmorphism Navigation -->
+    <nav class="glass-nav" id="navbar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="index.html" class="nav-logo">
+                    <i class="fas fa-pills me-2"></i>
+                    MediPharm
+                </a>
+                
+                <ul class="nav-menu d-none d-lg-flex">
+                    <li class="nav-item"><a href="index.html">Home</a></li>
+                    <li class="nav-item"><a href="about.html">About</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Academics</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="courses.html">Courses</a></li>
+                            <li><a class="dropdown-item" href="departments.html">Departments</a></li>
+                            <li><a class="dropdown-item" href="faculty.html">Faculty</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="research.html">Research</a></li>
+                    <li class="nav-item"><a href="admissions.html">Admissions</a></li>
+                    <li class="nav-item"><a href="infrastructure.html">Campus Life</a></li>
+                    <li class="nav-item"><a href="news.html">News</a></li>
+                    <li class="nav-item"><a href="contact.html">Contact</a></li>
+                </ul>
+                
+                <a href="admissions.html" class="cta-button">
+                    <i class="fas fa-rocket me-2"></i>Apply Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Modern Hero Section -->
+    <section class="modern-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Innovate Healthcare Through Pharmaceutical Excellence</h1>
+                        <p class="hero-subtitle">Join India's premier pharmacy institution where cutting-edge research meets compassionate patient care to shape the future of medicine.</p>
+                        <div class="hero-buttons">
+                            <a href="admissions.html" class="cta-button">
+                                <i class="fas fa-graduation-cap me-2"></i>Start Your Journey
+                            </a>
+                            <a href="#virtual-tour" class="btn btn-outline-primary btn-lg px-4 py-3">
+                                <i class="fas fa-vr-cardboard me-2"></i>Virtual Tour
+                            </a>
+                        </div>
+                        
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">25+</span>
+                                <span class="stat-label">Global Partners</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">₹12.5L</span>
+                                <span class="stat-label">Highest Package</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">98%</span>
+                                <span class="stat-label">Placement Rate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800" alt="MediPharm Students">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modern Statistics -->
+    <section class="modern-stats">
+        <div class="container">
+            <h2 class="text-center text-white mb-5" data-aos="fade-up">Our Impact in Numbers</h2>
+            <div class="stats-container">
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="0">
+                    <i class="fas fa-user-graduate stat-icon"></i>
+                    <span class="stat-number" data-counter="28000">0</span>
+                    <p>Alumni Worldwide</p>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-microscope stat-icon"></i>
+                    <span class="stat-number" data-counter="65">0</span>
+                    <p>Research Labs</p>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-book stat-icon"></i>
+                    <span class="stat-number" data-counter="125000">0</span>
+                    <p>Library Resources</p>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-award stat-icon"></i>
+                    <span class="stat-number" data-counter="750">0</span>
+                    <p>Awards Won</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container">
+        <h2 class="text-center mb-5" data-aos="fade-up">Why Choose MediPharm?</h2>
+        <div class="features-grid">
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="feature-icon">
+                    <i class="fas fa-medal"></i>
+                </div>
+                <h4>NAAC A++ Accredited</h4>
+                <p>Highest Grade Accreditation with outstanding infrastructure and academic excellence recognized nationally.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h4>Expert Faculty</h4>
+                <p>Ph.D Qualified professors with industry experience, research publications, and global exposure.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h4>Smart Campus</h4>
+                <p>Fully Wi-Fi & AC Enabled campus with modern labs, digital classrooms, and advanced research facilities.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h4>Digital Learning</h4>
+                <p>Advanced E-Learning Platform with virtual labs, online resources, and interactive learning modules.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h4>98% Placement</h4>
+                <p>Top pharmaceutical companies and healthcare organizations recruit directly from our campus.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="feature-icon">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <h4>Global Exposure</h4>
+                <p>International collaborations, student exchange programs, and global research opportunities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modern Course Cards -->
+    <section class="modern-courses">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-up">Explore Our Programs</h2>
+            <div class="row">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <img src="https://images.unsplash.com/photo-1581093458791-8a0a1edb6c9c?w=600" alt="B.Pharm Program">
+                            <div class="course-badge">4 Years</div>
+                        </div>
+                        <div class="course-body">
+                            <h3 class="course-title">Bachelor of Pharmacy</h3>
+                            <div class="course-meta">
+                                <span><i class="fas fa-user-graduate"></i> 120 Seats</span>
+                                <span><i class="fas fa-clock"></i> Full Time</span>
+                            </div>
+                            <p>Comprehensive undergraduate program covering pharmaceutical sciences, pharmacology, and healthcare management with hands-on training.</p>
+                            <div class="course-footer">
+                                <div class="course-price">₹1.45L/year</div>
+                                <a href="courses.html" class="btn btn-primary px-4">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <img src="https://images.unsplash.com/photo-1578496479914-7ef3b0193be3?w=600" alt="M.Pharm Program">
+                            <div class="course-badge">2 Years</div>
+                        </div>
+                        <div class="course-body">
+                            <h3 class="course-title">Master of Pharmacy</h3>
+                            <div class="course-meta">
+                                <span><i class="fas fa-user-graduate"></i> 60 Seats</span>
+                                <span><i class="fas fa-clock"></i> Full Time</span>
+                            </div>
+                            <p>Advanced postgraduate program with specializations in Pharmaceuticals, Pharmacology, and Clinical Research with industry projects.</p>
+                            <div class="course-footer">
+                                <div class="course-price">₹1.95L/year</div>
+                                <a href="courses.html" class="btn btn-primary px-4">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600" alt="Pharm.D Program">
+                            <div class="course-badge">6 Years</div>
+                        </div>
+                        <div class="course-body">
+                            <h3 class="course-title">Doctor of Pharmacy</h3>
+                            <div class="course-meta">
+                                <span><i class="fas fa-user-graduate"></i> 30 Seats</span>
+                                <span><i class="fas fa-clock"></i> Full Time</span>
+                            </div>
+                            <p>Clinical pharmacy program focused on patient care, medication therapy management, and hospital pharmacy practice with clinical rotations.</p>
+                            <div class="course-footer">
+                                <div class="course-price">₹2.85L/year</div>
+                                <a href="courses.html" class="btn btn-primary px-4">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Tour Section -->
+    <section class="virtual-tour-section" id="virtual-tour">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-up">360° Virtual Campus Tour</h2>
+            <div class="tour-container" data-aos="zoom-in">
+                <div class="tour-view"></div>
+                <div class="tour-controls">
+                    <div class="tour-btn"><i class="fas fa-arrow-left"></i></div>
+                    <div class="tour-btn"><i class="fas fa-pause"></i></div>
+                    <div class="tour-btn"><i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial-section">
+        <div class="container">
+            <h2 class="text-center text-white mb-5" data-aos="fade-up">Success Stories</h2>
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">
+                            "MediPharm College provided me with exceptional research opportunities that shaped my career. The faculty mentorship and industry exposure helped me secure a position at Novartis even before graduation."
+                        </p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Student" class="author-image">
+                            <div class="author-info">
+                                <h5>Priya Sharma</h5>
+                                <p>B.Pharm 2023 | Novartis India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">
+                            "The cutting-edge research facilities and international collaborations at MediPharm enabled me to publish 4 research papers during my M.Pharm and secure a Ph.D scholarship at University of Toronto."
+                        </p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Student" class="author-image">
+                            <div class="author-info">
+                                <h5>Rahul Verma</h5>
+                                <p>M.Pharm 2022 | University of Toronto</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campus Map Section -->
+    <section class="campus-map-section">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-up">Interactive Campus Map</h2>
+            <div class="map-visual" data-aos="zoom-in">
+                <div class="map-area main">Main Academic Block</div>
+                <div class="map-area">Central Library</div>
+                <div class="map-area">Research Center</div>
+                <div class="map-area">Auditorium</div>
+                <div class="map-area">Sports Complex</div>
+                <div class="map-area">Food Court</div>
+                <div class="map-area">Hostel A</div>
+                <div class="map-area">Hostel B</div>
+                <div class="map-area">Admin Block</div>
+                <div class="map-area">Health Center</div>
+                <div class="map-area">Parking Area</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="modern-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><i class="fas fa-pills me-2"></i>MediPharm College</h3>
+                    <p>Transforming aspiring students into healthcare leaders since 1985. Join us in our mission to revolutionize pharmaceutical education, research, and patient care.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Programs</a></li>
+                        <li><a href="admissions.html">Admissions 2024</a></li>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="#">Student Portal</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">E-Library</a></li>
+                        <li><a href="#">Career Services</a></li>
+                        <li><a href="#">Alumni Network</a></li>
+                        <li><a href="#">Downloads</a></li>
+                        <li><a href="#">Academic Calendar</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>123, Education Avenue<br>Medical District, Mumbai - 400001</p>
+                    <p><i class="fas fa-phone me-2"></i>+91-9876543210</p>
+                    <p><i class="fas fa-envelope me-2"></i>info@medipharmcollege.edu.in</p>
+                    <p><i class="fas fa-clock me-2"></i>Mon - Sat: 9 AM - 6 PM</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 MediPharm College of Pharmaceutical Sciences. All Rights Reserved. | Crafted with <i class="fas fa-heart text-danger"></i> for Future Healthcare Leaders</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1200,
+            once: true
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Counter animation
+        const counters = document.querySelectorAll('[data-counter]');
+        const speed = 200;
+
+        const countUp = (counter) => {
+            const target = +counter.getAttribute('data-counter');
+            const count = +counter.innerText;
+            const increment = target / speed;
+
+            if (count < target) {
+                counter.innerText = Math.ceil(count + increment);
+                setTimeout(() => countUp(counter), 10);
+            } else {
+                counter.innerText = target + '+';
+            }
+        };
+
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    countUp(counter);
+                    observer.unobserve(counter);
+                }
+            });
+        }, observerOptions);
+
+        counters.forEach(counter => {
+            observer.observe(counter);
+        });
+
+        // Scroll progress bar
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+        });
+
+        // Particle effect
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 60;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random properties
+                const size = Math.random() * 6 + 3;
+                const left = Math.random() * 100;
+                const animationDuration = Math.random() * 25 + 15;
+                const animationDelay = Math.random() * 5;
+                const colors = ['#2563EB', '#7C3AED', '#0D9488', '#EC4899'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}%`;
+                particle.style.animationDuration = `${animationDuration}s`;
+                particle.style.animationDelay = `${animationDelay}s`;
+                particle.style.background = randomColor;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Interactive campus map
+        document.querySelectorAll('.map-area').forEach(area => {
+            area.addEventListener('click', function() {
+                // Add visual feedback when clicked
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>

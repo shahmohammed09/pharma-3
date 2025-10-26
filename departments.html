@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments - MediPharm College | Premier Pharmaceutical Education</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --secondary-purple: #7C3AED;
+            --accent-teal: #0D9488;
+            --accent-coral: #EC4899;
+            --light-bg: #F8FAFC;
+            --dark-text: #1E293B;
+            --light-text: #64748B;
+            --gradient-1: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+            --gradient-2: linear-gradient(135deg, #EC4899 0%, #F59E0B 100%);
+            --gradient-3: linear-gradient(135deg, #0D9488 0%, #10B981 100%);
+            --gradient-4: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);
+            --gradient-5: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            overflow-x: hidden;
+            background: var(--light-bg);
+            color: var(--dark-text);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Glassmorphism Navigation */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .glass-nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 10px 0;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav-logo:hover {
+            transform: scale(1.05);
+            color: var(--secondary-purple);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 10px 0;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .nav-item a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-2);
+            border-radius: 10px;
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .nav-item a:hover::after {
+            width: 100%;
+        }
+
+        .nav-item a:hover {
+            color: var(--primary-blue);
+        }
+
+        .cta-button {
+            background: var(--gradient-2);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            transition: all 0.4s;
+            box-shadow: 0 5px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.4);
+        }
+
+        /* Geometric Background */
+        .geometric-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -2;
+            background: var(--light-bg);
+            overflow: hidden;
+        }
+
+        .geometric-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(13, 148, 136, 0.05) 0%, transparent 50%);
+            animation: rotate 60s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: floatElement 20s infinite ease-in-out;
+        }
+
+        .element-1 {
+            width: 120px;
+            height: 120px;
+            background: var(--primary-blue);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .element-2 {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-coral);
+            border-radius: 50% 20% 20% 50% / 50% 40% 60% 50%;
+            top: 70%;
+            left: 85%;
+            animation-delay: 5s;
+        }
+
+        .element-3 {
+            width: 100px;
+            height: 100px;
+            background: var(--secondary-purple);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            top: 20%;
+            left: 80%;
+            animation-delay: 10s;
+        }
+
+        .element-4 {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-teal);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            top: 80%;
+            left: 15%;
+            animation-delay: 15s;
+        }
+
+        @keyframes floatElement {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            33% {
+                transform: translateY(-30px) rotate(120deg) scale(1.1);
+            }
+            66% {
+                transform: translateY(20px) rotate(240deg) scale(0.9);
+            }
+        }
+
+        /* Page Header */
+        .page-header {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            padding-top: 120px;
+            position: relative;
+            overflow: hidden;
+            background: var(--gradient-4);
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: white;
+            animation: slideInUp 1s ease;
+        }
+
+        .page-subtitle {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            animation: slideInUp 1s ease 0.2s both;
+        }
+
+        /* Department Cards */
+        .departments-section {
+            padding: 100px 0;
+            background: var(--light-bg);
+        }
+
+        .department-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            margin-bottom: 40px;
+            transform-style: preserve-3d;
+            height: 100%;
+        }
+
+        .department-card:hover {
+            transform: translateY(-15px) rotateY(5deg);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .department-header {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .department-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+
+        .department-card:hover .department-header img {
+            transform: scale(1.1);
+        }
+
+        .department-icon {
+            position: absolute;
+            bottom: -30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+            transition: all 0.4s;
+        }
+
+        .department-card:hover .department-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .department-body {
+            padding: 40px 30px 30px;
+        }
+
+        .department-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark-text);
+        }
+
+        .department-head {
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .department-description {
+            color: var(--light-text);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .department-features {
+            margin-bottom: 25px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: var(--light-text);
+        }
+
+        .feature-item i {
+            color: var(--accent-teal);
+            font-size: 0.9rem;
+        }
+
+        .department-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        /* Labs & Facilities Section */
+        .facilities-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .facility-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            height: 100%;
+        }
+
+        .facility-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--gradient-3);
+        }
+
+        .facility-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .facility-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-3);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2.5rem;
+            transition: all 0.4s;
+        }
+
+        .facility-card:hover .facility-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* Research Areas Section */
+        .research-section {
+            padding: 100px 0;
+            background: var(--light-bg);
+        }
+
+        .research-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            height: 100%;
+        }
+
+        .research-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--gradient-5);
+        }
+
+        .research-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .research-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-5);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: white;
+            font-size: 2rem;
+            transition: all 0.4s;
+        }
+
+        .research-card:hover .research-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* Department Stats Section */
+        .stats-section {
+            padding: 100px 0;
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Faculty Highlights */
+        .faculty-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .faculty-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            margin-bottom: 40px;
+            transform-style: preserve-3d;
+        }
+
+        .faculty-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .faculty-header {
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faculty-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+
+        .faculty-card:hover .faculty-header img {
+            transform: scale(1.1);
+        }
+
+        .faculty-body {
+            padding: 30px;
+        }
+
+        .faculty-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--dark-text);
+        }
+
+        .faculty-position {
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .faculty-department {
+            color: var(--light-text);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .faculty-expertise {
+            margin-bottom: 20px;
+        }
+
+        .expertise-tag {
+            display: inline-block;
+            background: var(--light-bg);
+            color: var(--dark-text);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .faculty-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .faculty-social a {
+            width: 40px;
+            height: 40px;
+            background: var(--light-bg);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: var(--dark-text);
+            text-decoration: none;
+        }
+
+        .faculty-social a:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: var(--gradient-2);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .cta-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .modern-footer {
+            background: var(--dark-text);
+            color: white;
+            padding: 100px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modern-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand h3 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 25px;
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            display: block;
+            padding: 10px 0;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-links a::before {
+            content: '';
+            position: absolute;
+            left: -100%;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-coral);
+            transition: left 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-coral);
+            transform: translateX(8px);
+        }
+
+        .footer-links a:hover::before {
+            left: 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--accent-coral);
+            transform: translateY(-5px) rotate(10deg);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            font-size: 1rem;
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 5px;
+            background: var(--gradient-2);
+            z-index: 1001;
+            transition: width 0.1s;
+        }
+
+        /* Particle Effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: floatParticle 20s infinite linear;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) translateX(0);
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .page-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .page-title {
+                font-size: 3rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .cta-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    
+    <!-- Geometric Background -->
+    <div class="geometric-bg"></div>
+    
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="floating-element element-1"></div>
+        <div class="floating-element element-2"></div>
+        <div class="floating-element element-3"></div>
+        <div class="floating-element element-4"></div>
+    </div>
+
+    <!-- Particle Effect -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Glassmorphism Navigation -->
+    <nav class="glass-nav" id="navbar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="index.html" class="nav-logo">
+                    <i class="fas fa-pills me-2"></i>
+                    MediPharm
+                </a>
+                
+                <ul class="nav-menu d-none d-lg-flex">
+                    <li class="nav-item"><a href="index.html">Home</a></li>
+                    <li class="nav-item"><a href="about.html">About</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Academics</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="courses.html">Courses</a></li>
+                            <li><a class="dropdown-item" href="departments.html">Departments</a></li>
+                            <li><a class="dropdown-item" href="faculty.html">Faculty</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="research.html">Research</a></li>
+                    <li class="nav-item"><a href="admissions.html">Admissions</a></li>
+                    <li class="nav-item"><a href="infrastructure.html">Campus Life</a></li>
+                    <li class="nav-item"><a href="news.html">News</a></li>
+                    <li class="nav-item"><a href="contact.html">Contact</a></li>
+                </ul>
+                
+                <a href="admissions.html" class="cta-button">
+                    <i class="fas fa-rocket me-2"></i>Apply Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1 class="page-title" data-aos="fade-up">Academic Departments</h1>
+                <p class="page-subtitle" data-aos="fade-up" data-aos-delay="200">Explore our specialized departments driving innovation in pharmaceutical education and research</p>
+                <div class="hero-buttons" data-aos="fade-up" data-aos-delay="400">
+                    <a href="#departments" class="cta-button">
+                        <i class="fas fa-building me-2"></i>View Departments
+                    </a>
+                    <a href="#facilities" class="btn btn-outline-light btn-lg px-4 py-3">
+                        <i class="fas fa-flask me-2"></i>Our Facilities
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section class="departments-section" id="departments">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-up">Our Academic Departments</h2>
+            <div class="row">
+                <!-- Pharmaceutics Department -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="department-card">
+                        <div class="department-header">
+                            <img src="https://images.unsplash.com/photo-1585435557343-3b092031d5ad?w=600" alt="Pharmaceutics Department">
+                            <div class="department-icon">
+                                <i class="fas fa-capsules"></i>
+                            </div>
+                        </div>
+                        <div class="department-body">
+                            <h3 class="department-title">Pharmaceutics</h3>
+                            <div class="department-head">
+                                <i class="fas fa-user-tie"></i>
+                                Head: Dr. Sanjay Mehta
+                            </div>
+                            <p class="department-description">
+                                Focuses on drug formulation, development, and manufacturing processes. Our department pioneers research in novel drug delivery systems and pharmaceutical technology.
+                            </p>
+                            <div class="department-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Advanced Drug Delivery Systems</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Pharmaceutical Technology</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Industrial Pharmacy</span>
+                                </div>
+                            </div>
+                            <div class="department-footer">
+                                <a href="pharmaceutics.html" class="btn btn-primary">Explore Department</a>
+                                <span class="text-muted">12 Faculty</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pharmacology Department -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="department-card">
+                        <div class="department-header">
+                            <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=600" alt="Pharmacology Department">
+                            <div class="department-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                        </div>
+                        <div class="department-body">
+                            <h3 class="department-title">Pharmacology</h3>
+                            <div class="department-head">
+                                <i class="fas fa-user-tie"></i>
+                                Head: Dr. Anjali Sharma
+                            </div>
+                            <p class="department-description">
+                                Studies drug actions, mechanisms, and therapeutic applications. Our research focuses on neuropharmacology, cardiovascular pharmacology, and toxicology.
+                            </p>
+                            <div class="department-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Clinical Pharmacology</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Molecular Pharmacology</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Toxicology Studies</span>
+                                </div>
+                            </div>
+                            <div class="department-footer">
+                                <a href="pharmacology.html" class="btn btn-primary">Explore Department</a>
+                                <span class="text-muted">10 Faculty</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pharmaceutical Chemistry -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="department-card">
+                        <div class="department-header">
+                            <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600" alt="Pharmaceutical Chemistry">
+                            <div class="department-icon">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                        </div>
+                        <div class="department-body">
+                            <h3 class="department-title">Pharmaceutical Chemistry</h3>
+                            <div class="department-head">
+                                <i class="fas fa-user-tie"></i>
+                                Head: Dr. Rajiv Verma
+                            </div>
+                            <p class="department-description">
+                                Explores drug design, synthesis, and analysis using modern analytical techniques. Focus on medicinal chemistry and computational drug design.
+                            </p>
+                            <div class="department-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Medicinal Chemistry</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Analytical Chemistry</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Drug Design & Synthesis</span>
+                                </div>
+                            </div>
+                            <div class="department-footer">
+                                <a href="pharma-chemistry.html" class="btn btn-primary">Explore Department</a>
+                                <span class="text-muted">14 Faculty</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pharmacognosy -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="department-card">
+                        <div class="department-header">
+                            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600" alt="Pharmacognosy Department">
+                            <div class="department-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                        </div>
+                        <div class="department-body">
+                            <h3 class="department-title">Pharmacognosy</h3>
+                            <div class="department-head">
+                                <i class="fas fa-user-tie"></i>
+                                Head: Dr. Priya Nair
+                            </div>
+                            <p class="department-description">
+                                Studies medicinal plants, natural products, and herbal drug development. Research in phytochemistry, standardization, and validation of herbal medicines.
+                            </p>
+                            <div class="department-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Herbal Drug Technology</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Natural Product Research</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Phytochemistry</span>
+                                </div>
+                            </div>
+                            <div class="department-footer">
+                                <a href="pharmacognosy.html" class="btn btn-primary">Explore Department</a>
+                                <span class="text-muted">8 Faculty</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pharmacy Practice -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="department-card">
+                        <div class="department-header">
+                            <img src="https://images.unsplash.com/photo-1584467735871-8db9ac8d0e53?w=600" alt="Pharmacy Practice">
+                            <div class="department-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                        </div>
+                        <div class="department-body">
+                            <h3 class="department-title">Pharmacy Practice</h3>
+                            <div class="department-head">
+                                <i class="fas fa-user-tie"></i>
+                                Head: Dr. Vikram Singh
+                            </div>
+                            <p class="department-description">
+                                Focuses on clinical pharmacy, patient care, and community pharmacy practice. Training in medication therapy management and pharmaceutical care.
+                            </p>
+                            <div class="department-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Clinical Pharmacy</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Hospital Pharmacy</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Community Pharmacy</span>
+                                </div>
+                            </div>
+                            <div class="department-footer">
+                                <a href="pharmacy-practice.html" class="btn btn-primary">Explore Department</a>
+                                <span class="text-muted">9 Faculty</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pharmaceutical Analysis -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="department-card">
+                        <div class="department-header">
+                            <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=600" alt="Pharmaceutical Analysis">
+                            <div class="department-icon">
+                                <i class="fas fa-vial"></i>
+                            </div>
+                        </div>
+                        <div class="department-body">
+                            <h3 class="department-title">Pharmaceutical Analysis</h3>
+                            <div class="department-head">
+                                <i class="fas fa-user-tie"></i>
+                                Head: Dr. Meera Krishnan
+                            </div>
+                            <p class="department-description">
+                                Specializes in analytical techniques for drug quality control, method development, and validation. Advanced instrumentation and quality assurance.
+                            </p>
+                            <div class="department-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Quality Control</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Instrumental Analysis</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Method Development</span>
+                                </div>
+                            </div>
+                            <div class="department-footer">
+                                <a href="pharma-analysis.html" class="btn btn-primary">Explore Department</a>
+                                <span class="text-muted">7 Faculty</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Department Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="stat-item">
+                        <span class="stat-number">6</span>
+                        <div class="stat-label">Academic Departments</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-item">
+                        <span class="stat-number">60+</span>
+                        <div class="stat-label">Faculty Members</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-item">
+                        <span class="stat-number">25</span>
+                        <div class="stat-label">Research Labs</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-item">
+                        <span class="stat-number">150+</span>
+                        <div class="stat-label">Research Publications/Year</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Labs & Facilities Section -->
+    <section class="facilities-section" id="facilities">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-up">Advanced Laboratories & Facilities</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="facility-card">
+                        <div class="facility-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h4>Advanced Research Lab</h4>
+                        <p>State-of-the-art research facility with advanced instrumentation for pharmaceutical research and development.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-check text-success me-2"></i>HPLC Systems</li>
+                            <li><i class="fas fa-check text-success me-2"></i>GC-MS Equipment</li>
+                            <li><i class="fas fa-check text-success me-2"></i>FTIR Spectrometers</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="facility-card">
+                        <div class="facility-icon">
+                            <i class="fas fa-tablets"></i>
+                        </div>
+                        <h4>Formulation Lab</h4>
+                        <p>Modern formulation laboratory for developing various drug delivery systems and pharmaceutical formulations.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-check text-success me-2"></i>Tablet Compression</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Capsule Filling</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Coating Equipment</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="facility-card">
+                        <div class="facility-icon">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <h4>Molecular Biology Lab</h4>
+                        <p>Advanced facility for molecular pharmacology and genetic research in drug discovery and development.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-check text-success me-2"></i>PCR Systems</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Gel Electrophoresis</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Cell Culture Facility</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="facility-card">
+                        <div class="facility-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h4>Computer Lab</h4>
+                        <p>Dedicated computer laboratory for computational chemistry, drug design, and bioinformatics research.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-check text-success me-2"></i>Molecular Modeling</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Drug Design Software</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Statistical Analysis</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="facility-card">
+                        <div class="facility-icon">
+                            <i class="fas fa-crutch"></i>
+                        </div>
+                        <h4>Clinical Skills Lab</h4>
+                        <p>Simulated pharmacy environment for developing clinical skills and patient counseling techniques.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-check text-success me-2"></i>Patient Simulation</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Dispensing Practice</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Clinical Training</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="facility-card">
+                        <div class="facility-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h4>Herbal Garden & Lab</h4>
+                        <p>Dedicated herbal garden and laboratory for pharmacognosy research and medicinal plant studies.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-check text-success me-2"></i>Medicinal Plants</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Extraction Facility</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Standardization Lab</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Areas Section -->
+    <section class="research-section">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-up">Key Research Areas</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="research-card">
+                        <div class="research-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Neuropharmacology</h4>
+                        <p>Research on neurodegenerative diseases, psychopharmacology, and CNS drug development.</p>
+                        <a href="#" class="btn btn-outline-primary mt-3">View Projects</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="research-card">
+                        <div class="research-icon">
+                            <i class="fas fa-biohazard"></i>
+                        </div>
+                        <h4>Cancer Research</h4>
+                        <p>Development of novel anticancer agents and targeted drug delivery systems for oncology.</p>
+                        <a href="#" class="btn btn-outline-primary mt-3">View Projects</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="research-card">
+                        <div class="research-icon">
+                            <i class="fas fa-capsules"></i>
+                        </div>
+                        <h4>Drug Delivery Systems</h4>
+                        <p>Innovative approaches in controlled release, nanotechnology, and targeted drug delivery.</p>
+                        <a href="#" class="btn btn-outline-primary mt-3">View Projects</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="research-card">
+                        <div class="research-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>Natural Products</h4>
+                        <p>Isolation, characterization, and development of therapeutic agents from natural sources.</p>
+                        <a href="#" class="btn btn-outline-primary mt-3">View Projects</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="research-card">
+                        <div class="research-icon">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <h4>Pharmacogenomics</h4>
+                        <p>Study of genetic variations affecting drug response and personalized medicine approaches.</p>
+                        <a href="#" class="btn btn-outline-primary mt-3">View Projects</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="research-card">
+                        <div class="research-icon">
+                            <i class="fas fa-laptop-medical"></i>
+                        </div>
+                        <h4>Computational Drug Design</h4>
+                        <p>Computer-aided drug design, molecular modeling, and virtual screening approaches.</p>
+                        <a href="#" class="btn btn-outline-primary mt-3">View Projects</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Highlights -->
+    <section class="faculty-section">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-up">Department Heads & Key Faculty</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="faculty-card">
+                        <div class="faculty-header">
+                            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400" alt="Dr. Sanjay Mehta">
+                        </div>
+                        <div class="faculty-body">
+                            <h3 class="faculty-name">Dr. Sanjay Mehta</h3>
+                            <p class="faculty-position">Professor & Head</p>
+                            <div class="faculty-department">
+                                <i class="fas fa-building"></i>
+                                Department of Pharmaceutics
+                            </div>
+                            <p class="faculty-bio">Expert in novel drug delivery systems with 20+ years of research experience and 100+ publications.</p>
+                            <div class="faculty-expertise">
+                                <span class="expertise-tag">Drug Delivery</span>
+                                <span class="expertise-tag">Nanotechnology</span>
+                                <span class="expertise-tag">Formulation</span>
+                            </div>
+                            <div class="faculty-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                                <a href="#"><i class="fas fa-globe"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="faculty-card">
+                        <div class="faculty-header">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400" alt="Dr. Anjali Sharma">
+                        </div>
+                        <div class="faculty-body">
+                            <h3 class="faculty-name">Dr. Anjali Sharma</h3>
+                            <p class="faculty-position">Professor & Head</p>
+                            <div class="faculty-department">
+                                <i class="fas fa-building"></i>
+                                Department of Pharmacology
+                            </div>
+                            <p class="faculty-bio">Renowned researcher in neuropharmacology with expertise in CNS drug development and mechanisms.</p>
+                            <div class="faculty-expertise">
+                                <span class="expertise-tag">Neuropharmacology</span>
+                                <span class="expertise-tag">CNS Drugs</span>
+                                <span class="expertise-tag">Mechanisms</span>
+                            </div>
+                            <div class="faculty-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                                <a href="#"><i class="fas fa-globe"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="faculty-card">
+                        <div class="faculty-header">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400" alt="Dr. Rajiv Verma">
+                        </div>
+                        <div class="faculty-body">
+                            <h3 class="faculty-name">Dr. Rajiv Verma</h3>
+                            <p class="faculty-position">Professor & Head</p>
+                            <div class="faculty-department">
+                                <i class="fas fa-building"></i>
+                                Pharmaceutical Chemistry
+                            </div>
+                            <p class="faculty-bio">Specialist in medicinal chemistry and computational drug design with multiple patents to his credit.</p>
+                            <div class="faculty-expertise">
+                                <span class="expertise-tag">Medicinal Chemistry</span>
+                                <span class="expertise-tag">Drug Design</span>
+                                <span class="expertise-tag">Synthesis</span>
+                            </div>
+                            <div class="faculty-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                                <a href="#"><i class="fas fa-globe"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title" data-aos="fade-up">Interested in Our Academic Programs?</h2>
+            <p class="cta-subtitle" data-aos="fade-up" data-aos-delay="200">Join our vibrant academic community and work with leading experts in pharmaceutical sciences</p>
+            <div class="cta-buttons" data-aos="fade-up" data-aos-delay="400">
+                <a href="admissions.html" class="cta-button me-3">
+                    <i class="fas fa-file-alt me-2"></i>Apply Now
+                </a>
+                <a href="contact.html" class="btn btn-outline-light btn-lg px-4 py-3">
+                    <i class="fas fa-envelope me-2"></i>Contact Department
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="modern-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><i class="fas fa-pills me-2"></i>MediPharm College</h3>
+                    <p>Transforming aspiring students into healthcare leaders since 1985. Join us in our mission to revolutionize pharmaceutical education, research, and patient care.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Programs</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="#">Student Portal</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Departments</h4>
+                    <ul>
+                        <li><a href="#">Pharmaceutics</a></li>
+                        <li><a href="#">Pharmacology</a></li>
+                        <li><a href="#">Pharmaceutical Chemistry</a></li>
+                        <li><a href="#">Pharmacognosy</a></li>
+                        <li><a href="#">Pharmacy Practice</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>123, Education Avenue<br>Medical District, Mumbai - 400001</p>
+                    <p><i class="fas fa-phone me-2"></i>+91-9876543210</p>
+                    <p><i class="fas fa-envelope me-2"></i>info@medipharmcollege.edu.in</p>
+                    <p><i class="fas fa-clock me-2"></i>Mon - Sat: 9 AM - 6 PM</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 MediPharm College of Pharmaceutical Sciences. All Rights Reserved. | Crafted with <i class="fas fa-heart text-danger"></i> for Future Healthcare Leaders</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1200,
+            once: true
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll progress bar
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+        });
+
+        // Particle effect
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 60;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random properties
+                const size = Math.random() * 6 + 3;
+                const left = Math.random() * 100;
+                const animationDuration = Math.random() * 25 + 15;
+                const animationDelay = Math.random() * 5;
+                const colors = ['#2563EB', '#7C3AED', '#0D9488', '#EC4899'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}%`;
+                particle.style.animationDuration = `${animationDuration}s`;
+                particle.style.animationDelay = `${animationDelay}s`;
+                particle.style.background = randomColor;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        createParticles();
+    </script>
+</body>
+</html>
